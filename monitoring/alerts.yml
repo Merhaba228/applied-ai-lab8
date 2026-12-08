@@ -1,0 +1,9 @@
+groups:
+  - name: taxi
+    rules:
+      - alert: DataDrift
+        expr: taxi_drift_columns >= 2
+        for: 4s
+      - alert: ConceptDrift
+        expr: (taxi_concept_change_ratio >= 0.3) and (taxi_concept_matched >= 240) and (taxi_drift_columns == 0)
+        for: 4s
